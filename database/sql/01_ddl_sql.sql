@@ -38,6 +38,7 @@ CREATE TABLE pengguna (
     password_hash VARCHAR(255) NOT NULL,
     peran ENUM('admin', 'penerima', 'bendahara', 'kepala') NOT NULL DEFAULT 'penerima',
     aktif TINYINT(1) NOT NULL DEFAULT 1,
+    remember_token VARCHAR(100) NULL,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     CONSTRAINT uq_pengguna_username UNIQUE (username)
